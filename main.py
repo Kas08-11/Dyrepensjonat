@@ -4,7 +4,11 @@ import subprocess
 from src.dyr import Hund, Katt, Kanin
 import json
 
-dyr_liste = []
+try:
+    with open("data/dyr.json", "r", encoding="utf-8") as fil:
+        dyr_liste = json.load(fil)
+except FileNotFoundError:
+    dyr_liste = []
 
 def hovedmeny():
     subprocess.run(["cmd", "/c", "cls"])
