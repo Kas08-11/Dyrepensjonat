@@ -2,6 +2,7 @@
 
 import subprocess
 from src.dyr import Hund, Katt, Kanin
+import json
 
 dyr_liste = []
 
@@ -40,7 +41,9 @@ def registrer_dyr():
 
     print("Dyret er registrert!")
     dyr_liste.append((navn, alder, eier_navn, eier_telefon))
-    
+    with open("data/dyr.json", "w", encoding="utf-8") as fil:
+        json.dump(dyr_liste, fil, ensure_ascii=False, indent=4)
+
     input("\nTrykk Enter for å gå tilbake...")
     hovedmeny()
 
